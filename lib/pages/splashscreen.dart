@@ -42,14 +42,24 @@ class _SplashScreenState extends State<SplashScreen> {
 
               SizedBox(height: 5),
 
-              Text(
-                'FloraSnap',
+              RichText(
                 textAlign: TextAlign.center,
-                style: GoogleFonts.outfit(
-                  color: Color(0xFF353A40),
-                  fontSize: 23,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.4,
+                text: TextSpan(
+                  style: GoogleFonts.outfit(
+                    fontSize: 23,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.4,
+                  ),
+                  children: const [
+                    TextSpan(
+                      text: 'Flora',
+                      style: TextStyle(color: Color(0xFF66a344)),
+                    ),
+                    TextSpan(
+                      text: 'Snap',
+                      style: TextStyle(color: Color(0xFF353A40)),
+                    ),
+                  ],
                 ),
               ),
 
