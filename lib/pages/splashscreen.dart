@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:florasnap/theme/app_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:florasnap/widgets/loading_indicator.dart';
 import 'package:florasnap/pages/home.dart';
@@ -11,6 +12,7 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  @override
   void initState() {
     super.initState();
 
@@ -18,9 +20,7 @@ class _SplashScreenState extends State<SplashScreen> {
       if (!mounted) return;
 
       Navigator.of(context).pushReplacement(
-        MaterialPageRoute(
-          builder: (context) => const HomeScreen()
-        ),
+        MaterialPageRoute(builder: (context) => const HomeScreen()),
       );
     });
   }
@@ -28,14 +28,14 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xFFF1F4F9),
       body: SafeArea(
         child: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+
               Image.asset(
-                'assets/icons/florasnap_logo_transparent.png',
+                'assets/logos/florasnap_logo_transparent.png',
                 width: 120,
                 height: 120,
               ),
@@ -53,11 +53,11 @@ class _SplashScreenState extends State<SplashScreen> {
                   children: const [
                     TextSpan(
                       text: 'Flora',
-                      style: TextStyle(color: Color(0xFF66a344)),
+                      style: TextStyle(color: AppColors.brandGreen),
                     ),
                     TextSpan(
                       text: 'Snap',
-                      style: TextStyle(color: Color(0xFF353A40)),
+                      style: TextStyle(color: AppColors.charcoal),
                     ),
                   ],
                 ),
@@ -67,7 +67,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 'Explore. Identify. Understand. Every leaf has a story.',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.outfit(
-                  color: Color(0xFF353A40),
+                  color: AppColors.charcoal,
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                 ),
@@ -75,6 +75,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
               SizedBox(height: 35),
               const FloraLoadingIndicator(label: 'Loading FloraSnap'),
+
             ],
           ),
         ),

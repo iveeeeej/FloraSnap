@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:florasnap/theme/app_theme.dart';
 import 'package:florasnap/pages/splashscreen.dart';
 
 void main(){
@@ -13,6 +14,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: "FloraSnap",
+      theme: AppTheme.lightTheme,
       home: const SplashScreen(),
     );
   }
